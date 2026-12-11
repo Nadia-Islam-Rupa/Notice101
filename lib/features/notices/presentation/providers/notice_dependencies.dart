@@ -8,6 +8,7 @@ import 'package:notice101/features/notices/data/repositories/notice_repository_i
 import 'package:notice101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:notice101/features/notices/domain/usecases/get_notices.dart';
 import 'package:notice101/features/notices/domain/usecases/mark_all_read.dart';
+import 'package:notice101/features/notices/domain/usecases/mark_all_unread.dart';
 import 'package:notice101/features/notices/domain/usecases/mark_notice_read.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -54,4 +55,9 @@ MarkNoticeRead markNoticeReadUseCase(Ref ref) {
 @Riverpod(keepAlive: true)
 MarkAllRead markAllReadUseCase(Ref ref) {
   return MarkAllRead(ref.watch(noticeRepositoryProvider));
+}
+
+@Riverpod(keepAlive: true)
+MarkAllUnread markAllUnreadUseCase(Ref ref) {
+  return MarkAllUnread(ref.watch(noticeRepositoryProvider));
 }

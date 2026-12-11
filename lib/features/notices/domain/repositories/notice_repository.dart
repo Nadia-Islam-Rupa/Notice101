@@ -9,4 +9,6 @@ abstract interface class NoticeRepository {
   Future<void> markNoticeUnread(String id);
 
   Future<int> markAllRead();
+
+  Future<int> markAllUnread();
 }

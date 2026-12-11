@@ -6,7 +6,7 @@ part of 'notice_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$noticeControllerHash() => r'2fe3d74e02f892b88139e1a7295d6d59ba9fbec6';
+String _$noticeControllerHash() => r'430cbc9e171b433c85f703d6219146c6a574b566';
 
 /// Manages the notice list, filters, in-place expansion, and optimistic updates.
 ///

@@ -197,4 +197,35 @@ void main() {
 
     expect(find.text('No notices yet'), findsOneWidget);
   });
+
+  testWidgets(
+    'toggles header button between Mark all read and Mark all unread',
+    (tester) async {
+      when(() => mockRepository.getNotices()).thenAnswer(
+        (_) async => (serverTime: serverTime, notices: sampleNotices),
+      );
+      when(() => mockRepository.markAllRead()).thenAnswer((_) async => 1);
+      when(() => mockRepository.markAllUnread()).thenAnswer((_) async => 2);
+
+      await tester.pumpWidget(buildTestApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mark all read'), findsOneWidget);
+      expect(find.text('Mark all unread'), findsNothing);
+
+      await tester.tap(find.text('Mark all read'));
+      await tester.pumpAndSettle();
+
+      verify(() => mockRepository.markAllRead()).called(1);
+      expect(find.text('Mark all unread'), findsOneWidget);
+      expect(find.text('Mark all read'), findsNothing);
+
+      await tester.tap(find.text('Mark all unread'));
+      await tester.pumpAndSettle();
+
+      verify(() => mockRepository.markAllUnread()).called(1);
+      expect(find.text('Mark all read'), findsOneWidget);
+      expect(find.text('New'), findsNWidgets(2));
+    },
+  );
 }

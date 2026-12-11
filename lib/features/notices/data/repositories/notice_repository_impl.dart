@@ -52,12 +52,24 @@ class NoticeRepositoryImpl implements NoticeRepository {
   }
 
   @override
-  Future<int> markAllRead() async {
-    final updatedCount = await _remote.markAllRead();
+  Future<int> markAllRead() {
+    return _markAll(isRead: true, remoteCall: _remote.markAllRead);
+  }
+
+  @override
+  Future<int> markAllUnread() {
+    return _markAll(isRead: false, remoteCall: _remote.markAllUnread);
+  }
+
+  Future<int> _markAll({
+    required bool isRead,
+    required Future<int> Function() remoteCall,
+  }) async {
+    final updatedCount = await remoteCall();
     await _persistSafely(() async {
       final mergedStates = Map<String, bool>.from(_local.getSavedReadStates());
       for (final id in _knownNoticeIds) {
-        mergedStates[id] = true;
+        mergedStates[id] = isRead;
       }
       await _local.saveAllReadStates(mergedStates);
     });

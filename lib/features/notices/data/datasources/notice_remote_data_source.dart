@@ -15,6 +15,8 @@ abstract interface class NoticeRemoteDataSource {
   Future<void> markNoticeUnread(String id);
 
   Future<int> markAllRead();
+
+  Future<int> markAllUnread();
 }
 
 /// Remote data source backed by [Dio] (wired to the Mock API interceptor).
@@ -88,16 +90,26 @@ class NoticeRemoteDataSourceImpl implements NoticeRemoteDataSource {
   }
 
   @override
-  Future<int> markAllRead() async {
+  Future<int> markAllRead() {
+    return _markAll('/notices/read-all', 'Failed to mark all notices as read.');
+  }
+
+  @override
+  Future<int> markAllUnread() {
+    return _markAll(
+      '/notices/unread-all',
+      'Failed to mark all notices as unread.',
+    );
+  }
+
+  Future<int> _markAll(String path, String fallbackMessage) async {
     try {
-      final response = await _dio.post<Map<String, dynamic>>(
-        '/notices/read-all',
-      );
+      final response = await _dio.post<Map<String, dynamic>>(path);
       final updated = response.data?['updated'];
       return updated is int ? updated : 0;
     } on DioException catch (e) {
       throw NetworkException(
-        e.message ?? 'Failed to mark all notices as read.',
+        e.message ?? fallbackMessage,
         statusCode: e.response?.statusCode,
         cause: e,
       );

@@ -214,5 +214,39 @@ void main() {
         expect(rolledBack.actionError?.type, NoticeActionType.markAllRead);
       },
     );
+
+    test(
+      'markAllUnread marks all notices unread and rolls back on failure',
+      () async {
+        when(
+          () => mockRepository.getNotices(),
+        ).thenAnswer((_) async => sampleFeed());
+        when(() => mockRepository.markAllRead()).thenAnswer((_) async => 2);
+        when(() => mockRepository.markAllUnread()).thenAnswer((_) async => 3);
+
+        final container = createContainer();
+        await Future<void>.delayed(Duration.zero);
+
+        final controller = container.read(noticeControllerProvider.notifier);
+        await controller.markAllRead();
+        expect(container.read(noticeControllerProvider).unreadCount, 0);
+
+        await controller.markAllUnread();
+        expect(container.read(noticeControllerProvider).unreadCount, 3);
+
+        when(() => mockRepository.markAllRead()).thenAnswer((_) async => 3);
+        await controller.markAllRead();
+        expect(container.read(noticeControllerProvider).unreadCount, 0);
+
+        when(
+          () => mockRepository.markAllUnread(),
+        ).thenThrow(const NetworkException('Bulk unread failed'));
+        await controller.markAllUnread();
+
+        final rolledBack = container.read(noticeControllerProvider);
+        expect(rolledBack.unreadCount, 0);
+        expect(rolledBack.actionError?.type, NoticeActionType.markAllUnread);
+      },
+    );
   });
 }

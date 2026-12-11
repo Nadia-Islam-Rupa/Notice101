@@ -151,5 +151,23 @@ final markAllReadUseCaseProvider = Provider<MarkAllRead>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef MarkAllReadUseCaseRef = ProviderRef<MarkAllRead>;
+String _$markAllUnreadUseCaseHash() =>
+    r'9b04b778f4f7b955be10d658c22b8a8c77dc0a55';
+
+/// See also [markAllUnreadUseCase].
+@ProviderFor(markAllUnreadUseCase)
+final markAllUnreadUseCaseProvider = Provider<MarkAllUnread>.internal(
+  markAllUnreadUseCase,
+  name: r'markAllUnreadUseCaseProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$markAllUnreadUseCaseHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef MarkAllUnreadUseCaseRef = ProviderRef<MarkAllUnread>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -4,7 +4,13 @@ import 'package:notice101/features/notices/domain/entities/notice.dart';
 part 'notice_state.freezed.dart';
 
 /// Identifies which optimistic mutation or refresh failed so the UI can show a friendly Retry snackbar.
-enum NoticeActionType { markRead, markUnread, markAllRead, refresh }
+enum NoticeActionType {
+  markRead,
+  markUnread,
+  markAllRead,
+  markAllUnread,
+  refresh,
+}
 
 /// Represents a failed optimistic write or refresh operation.
 @freezed

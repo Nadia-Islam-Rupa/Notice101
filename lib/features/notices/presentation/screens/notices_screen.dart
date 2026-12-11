@@ -29,6 +29,7 @@ class NoticesScreen extends ConsumerWidget {
           NoticeActionType.markRead => 'save_failed_mark_read',
           NoticeActionType.markUnread => 'save_failed_mark_unread',
           NoticeActionType.markAllRead => 'save_failed_mark_all',
+          NoticeActionType.markAllUnread => 'save_failed_mark_all_unread',
           NoticeActionType.refresh => 'save_failed_refresh',
         };
         ScaffoldMessenger.of(context)
@@ -53,10 +54,12 @@ class NoticesScreen extends ConsumerWidget {
           children: [
             NoticeHeader(
               unreadCount: state.unreadCount,
+              hasNotices: state.notices.isNotEmpty,
               isBulkMarking: state.isBulkMarking,
               isVerificationDelay:
                   mockConfig.responseDelay == AppConstants.verificationApiDelay,
               onMarkAllRead: controller.markAllRead,
+              onMarkAllUnread: controller.markAllUnread,
               onToggleTheme: () => ref
                   .read(themeModeControllerProvider.notifier)
                   .toggle(Theme.of(context).brightness),

@@ -19,17 +19,21 @@ class NoticeHeader extends StatelessWidget {
   const NoticeHeader({
     super.key,
     required this.unreadCount,
+    required this.hasNotices,
     required this.isBulkMarking,
     required this.isVerificationDelay,
     required this.onMarkAllRead,
+    required this.onMarkAllUnread,
     required this.onToggleTheme,
     required this.onDebugAction,
   });
 
   final int unreadCount;
+  final bool hasNotices;
   final bool isBulkMarking;
   final bool isVerificationDelay;
   final VoidCallback onMarkAllRead;
+  final VoidCallback onMarkAllUnread;
   final VoidCallback onToggleTheme;
   final ValueChanged<MockDebugAction> onDebugAction;
 
@@ -40,7 +44,12 @@ class NoticeHeader extends StatelessWidget {
     final primaryColor = colors.primaryAccent;
     final currentLocale = context.locale;
     final isBangla = currentLocale.languageCode == 'bn';
-    final canMarkAll = unreadCount > 0 && !isBulkMarking;
+    final canMarkAllRead = unreadCount > 0 && !isBulkMarking;
+    final canMarkAllUnread = hasNotices && unreadCount == 0 && !isBulkMarking;
+    final bulkAction = canMarkAllRead
+        ? onMarkAllRead
+        : (canMarkAllUnread ? onMarkAllUnread : null);
+    final bulkLabelKey = canMarkAllUnread ? 'mark_all_unread' : 'mark_all_read';
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -62,7 +71,7 @@ class NoticeHeader extends StatelessWidget {
               NoticeUnreadBadge(unreadCount: unreadCount),
               const Spacer(),
               TextButton(
-                onPressed: canMarkAll ? onMarkAllRead : null,
+                onPressed: bulkAction,
                 style: TextButton.styleFrom(
                   foregroundColor: primaryColor,
                   padding: const EdgeInsets.symmetric(
@@ -79,7 +88,7 @@ class NoticeHeader extends StatelessWidget {
                         ),
                       )
                     : Text(
-                        'mark_all_read'.tr(),
+                        bulkLabelKey.tr(),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
               ),

@@ -193,42 +193,56 @@ class NoticeController extends _$NoticeController {
   }
 
   /// Optimistically marks every notice as read and rolls back only affected IDs on failure.
-  Future<void> markAllRead() async {
+  Future<void> markAllRead() => _markAll(isRead: true);
+
+  /// Optimistically marks every notice as unread and rolls back only affected IDs on failure.
+  Future<void> markAllUnread() => _markAll(isRead: false);
+
+  Future<void> _markAll({required bool isRead}) async {
     if (state.isBulkMarking ||
         state.pendingNoticeIds.isNotEmpty ||
-        state.unreadCount == 0) {
+        state.notices.isEmpty) {
       return;
     }
 
     final affectedIds = state.notices
-        .where((n) => !n.isRead)
+        .where((n) => n.isRead != isRead)
         .map((n) => n.id)
         .toSet();
+    if (affectedIds.isEmpty) return;
 
     state = state.copyWith(
-      notices: [for (final item in state.notices) item.copyWith(isRead: true)],
+      notices: [
+        for (final item in state.notices) item.copyWith(isRead: isRead),
+      ],
       isBulkMarking: true,
       actionError: null,
     );
 
     try {
-      await ref.read(markAllReadUseCaseProvider)();
+      if (isRead) {
+        await ref.read(markAllReadUseCaseProvider)();
+      } else {
+        await ref.read(markAllUnreadUseCaseProvider)();
+      }
       if (_disposed) return;
       state = state.copyWith(isBulkMarking: false);
     } catch (e, st) {
-      debugPrint('Failed to mark all notices read: $e\n$st');
+      debugPrint('Failed to mark all notices read=$isRead: $e\n$st');
       if (_disposed) return;
       state = state.copyWith(
         notices: [
           for (final item in state.notices)
             if (affectedIds.contains(item.id))
-              item.copyWith(isRead: false)
+              item.copyWith(isRead: !isRead)
             else
               item,
         ],
         isBulkMarking: false,
         actionError: NoticeActionError(
-          type: NoticeActionType.markAllRead,
+          type: isRead
+              ? NoticeActionType.markAllRead
+              : NoticeActionType.markAllUnread,
           sequence: ++_errorSequence,
         ),
       );
@@ -248,6 +262,8 @@ class NoticeController extends _$NoticeController {
         }
       case NoticeActionType.markAllRead:
         await markAllRead();
+      case NoticeActionType.markAllUnread:
+        await markAllUnread();
       case NoticeActionType.refresh:
         await loadNotices(isRefresh: true);
     }

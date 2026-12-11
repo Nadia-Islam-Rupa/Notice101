@@ -6,7 +6,7 @@ part of 'app_router.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$appRouterHash() => r'7cb5a39253e7ca756d2bb07c5125766370cb9907';
+String _$appRouterHash() => r'f422d39c1426f60b6711b6c5ea950580e9ba6d5e';
 
 /// Application router configuration (single-screen Notice 101 app).
 ///

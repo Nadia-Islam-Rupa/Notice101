@@ -145,14 +145,18 @@ class MockNoticeInterceptor extends Interceptor {
       );
     }
 
-    if (method == 'POST' && path == '/notices/read-all') {
+    if (method == 'POST' &&
+        (path == '/notices/read-all' || path == '/notices/unread-all')) {
+      final targetReadState = path == '/notices/read-all';
       if (config.consumeFailNextSave()) {
         return handler.reject(
           DioException(
             requestOptions: options,
             type: DioExceptionType.badResponse,
             response: Response<void>(requestOptions: options, statusCode: 500),
-            message: 'Simulated failure while marking all notices as read.',
+            message: targetReadState
+                ? 'Simulated failure while marking all notices as read.'
+                : 'Simulated failure while marking all notices as unread.',
           ),
           true,
         );
@@ -161,8 +165,8 @@ class MockNoticeInterceptor extends Interceptor {
       final notices = await _ensureLoaded();
       var updatedCount = 0;
       for (final notice in notices) {
-        if (notice['is_read'] != true) {
-          notice['is_read'] = true;
+        if (notice['is_read'] != targetReadState) {
+          notice['is_read'] = targetReadState;
           updatedCount++;
         }
       }
