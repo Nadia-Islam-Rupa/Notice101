@@ -153,3 +153,19 @@ Tap the **bug icon** (`Icons.bug_report_outlined`) in the header to open the **M
 ## AI Usage Log
 
 All step-by-step prompts used during the development of Notice 101 are documented in [docs/ai_usage_log.md](docs/ai_usage_log.md).
+
+## Screenshots & Demo Video
+
+- [Full Screen Recording (MP4)](docs/media/demo_recording.mp4)
+
+| Loading Skeleton | Notices (Light) | Notices (Dark) | Expanded + Attachment |
+| --- | --- | --- | --- |
+| ![Loading Skeleton](docs/media/01_loading_skeleton.jpeg) | ![Notices Light](docs/media/02_notices_light.jpeg) | ![Notices Dark](docs/media/03_notices_dark.jpeg) | ![Expanded Notice](docs/media/04_notice_expanded_attachment.jpeg) |
+
+| Unread Filter | Unread + Exams | Classes Filter | Bangla Locale |
+| --- | --- | --- | --- |
+| ![Unread Filter](docs/media/05_filter_unread.jpeg) | ![Unread Exams](docs/media/06_filter_unread_exams.jpeg) | ![Classes Filter](docs/media/07_filter_classes.jpeg) | ![Bangla Locale](docs/media/08_bangla_locale.jpeg) |
+
+| Empty State | Error State |
+| --- | --- |
+| ![Empty State](docs/media/09_empty_state.jpeg) | ![Error State](docs/media/10_error_state.jpeg) |
