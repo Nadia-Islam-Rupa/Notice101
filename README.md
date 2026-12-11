@@ -96,7 +96,28 @@ lib/
    flutter run
    ```
 
-> **Tip for Evaluators**: In debug builds (`kDebugMode`), tap the bug icon in the header to switch between the 5-second verification delay and 500ms demo delay, or arm one-shot simulated failures (`Fail next load once`, `Fail next save once`, `Return empty list once`).
+> **Tip for Evaluators**: Because the app uses an in-process Dio mock interceptor with no live server, turning off device Wi-Fi does not trigger a network error. Instead, in debug builds (`kDebugMode`), tap the **bug icon** in the top header to test every state.
+
+## How to Test & Verify States (Debug Menu Guide)
+
+Tap the **bug icon** (`Icons.bug_report_outlined`) in the header to open the **Mock API Debug** menu:
+
+1. **5s delay (Verification) / 500ms delay (Demo)**
+   - The app starts with a **5-second** mock `GET` delay so the loading skeleton is easy to verify.
+   - Tapping this option switches between `500ms` (fast demo) and `5s` (verification) and immediately reloads the notice list so you can observe the skeleton state.
+2. **Reload (show loading)**
+   - Clears the current list and reloads notices from the mock API, showing the loading skeleton for the active delay (`5s` or `500ms`).
+3. **Simulate load error**
+   - Arms a one-shot `GET /notices` failure and reloads, displaying the **Error** state (`Couldn't load notices`).
+   - Tap **Retry** on the error screen to recover and load the notices normally.
+4. **Return empty list once**
+   - Arms a one-shot empty response from `GET /notices`, displaying the **Empty** state (`No notices yet`).
+   - Pull down to refresh (or tap **Reload (show loading)** in the bug menu) to return to the normal notices list.
+5. **Fail next save once (Rollback & Retry)**
+   - **Step 1**: Tap the bug icon → **Fail next save once**. A confirmation snackbar (`Armed for next request`) appears.
+   - **Step 2**: Perform any write action—tap an **unread notice** to open & mark it read, tap **Mark all read** / **Mark all unread**, or **swipe** a notice card.
+   - **Step 3**: The UI updates optimistically, then after `350ms` the mock API returns a simulated `500` error, **rolls back** the notice and unread badge to their previous state, and shows a snackbar (`Couldn't mark as read` / `Couldn't mark all as read`) with a **RETRY** button.
+   - **Step 4**: Tap **RETRY** on the snackbar—because the failure switch is one-shot, the retry succeeds immediately.
 
 ## Architecture Decisions
 
