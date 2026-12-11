@@ -128,3 +128,7 @@ lib/
 - Support search by keyword across English and Bangla notice content.
 - Add `url_launcher` for opening external attachment links in a browser or PDF viewer.
 - Add golden tests for light/dark themes and Bangla/English layouts.
+
+## AI Usage Log
+
+All step-by-step prompts used during the development of Notice 101 are documented in [docs/ai_usage_log.md](docs/ai_usage_log.md).
