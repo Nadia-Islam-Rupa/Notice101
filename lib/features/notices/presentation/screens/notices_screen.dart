@@ -72,6 +72,7 @@ class NoticesScreen extends ConsumerWidget {
                         ? AppConstants.demoApiDelay
                         : AppConstants.verificationApiDelay;
                     (context as Element).markNeedsBuild();
+                    controller.resetAndReload();
                   case MockDebugAction.simulateLoading:
                     controller.resetAndReload();
                   case MockDebugAction.simulateLoadError:
@@ -82,6 +83,14 @@ class NoticesScreen extends ConsumerWidget {
                     controller.resetAndReload();
                   case MockDebugAction.failNextSave:
                     mockConfig.failNextSave = true;
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          duration: AppConstants.snackbarDuration,
+                          content: Text(context.tr('debug_scheduled_message')),
+                        ),
+                      );
                 }
               },
             ),
